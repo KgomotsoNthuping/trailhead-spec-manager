@@ -1,0 +1,8 @@
+
+> typecheck
+> react-router typegen && tsc --noEmit
+
+app/components/specification-status.tsx(6,16): error TS2322: Type '{ children: string; tonee: string; }' is not assignable to type 'ReactProps$T & ReactBaseElementPropsWithChildren<Badge>'.
+  Property 'tonee' does not exist on type 'ReactProps$T & ReactBaseElementPropsWithChildren<Badge>'. Did you mean 'tone'?
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm warn Unknown project config "shamefully-hoist". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.

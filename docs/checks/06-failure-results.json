@@ -1,0 +1,30 @@
+{
+  "mode": "Disposable local source copy; no Shopify network requests",
+  "checks": [
+    {
+      "name": "06-polaris-prop-failure",
+      "exitCode": 2,
+      "seconds": 4.66
+    },
+    {
+      "name": "06-polaris-prop-restored",
+      "exitCode": 0,
+      "seconds": 3.72
+    },
+    {
+      "name": "06-negative-weight-failure",
+      "exitCode": 1,
+      "seconds": 0.27
+    },
+    {
+      "name": "06-negative-weight-restored",
+      "exitCode": 0,
+      "seconds": 0.26
+    }
+  ],
+  "restoredSourceMatches": true,
+  "sourceSha256": {
+    "app/components/specification-status.tsx": "06ffd5438e9597ba70d6469b64020192f9e659d8f772174e524d7efdcb84f79f",
+    "app/lib/spec-validation.ts": "b7131791767340c6646fe7b3ee6beac61bd0c34d596719cf2a003e3b6e0091c1"
+  }
+}

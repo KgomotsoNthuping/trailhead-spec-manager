@@ -1,0 +1,44 @@
+{
+  "apiVersion": "2026-10",
+  "schemaSha256": "00fae4b1118eed700047a640cc1c04213d262c601dd97384cd662ab3221255c5",
+  "method": "Offline schema validation; synthetic API error passed to the real query helper",
+  "operations": [
+    {
+      "name": "PRODUCT_PAGE_QUERY",
+      "errors": []
+    },
+    {
+      "name": "PRODUCT_SPEC_QUERY",
+      "errors": []
+    },
+    {
+      "name": "SPEC_DEFINITIONS_QUERY",
+      "errors": []
+    },
+    {
+      "name": "CREATE_SPEC_DEFINITION_MUTATION",
+      "errors": []
+    },
+    {
+      "name": "SET_SPECIFICATIONS_MUTATION",
+      "errors": []
+    },
+    {
+      "name": "DELETE_SPECIFICATIONS_MUTATION",
+      "errors": []
+    }
+  ],
+  "typo": {
+    "field": "titlee",
+    "schemaErrors": [
+      "Cannot query field \"titlee\" on type \"Product\". Did you mean \"title\"?"
+    ],
+    "serverLog": [
+      "Shopify product query was refused: Cannot query field \"titlee\" on type \"Product\". Did you mean \"title\"?"
+    ],
+    "visibleError": "Shopify could not return the product specifications. Refresh the page or ask the app administrator to check the server log.",
+    "restoredQueryValid": true,
+    "nativeAuthenticatedPageLoad": "Pending"
+  },
+  "passed": true
+}
