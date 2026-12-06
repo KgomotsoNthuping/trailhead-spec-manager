@@ -126,19 +126,30 @@ export async function listProductSpecs(
   };
 }
 
-export async function getProductSpecs(admin: AdminApiContext, id: string) {
+export async function getProductSpecRecord(admin: AdminApiContext, id: string) {
   const result = await queryProducts<{ product: ProductSpecRecord | null }>(
     admin,
     PRODUCT_SPEC_QUERY,
     { id },
   );
-  if (result.data.product !== null && !isProductSpecRecord(result.data.product))
+  if (
+    result.data.product !== null &&
+    (!isProductSpecRecord(result.data.product) || result.data.product.id !== id)
+  )
     throw new ProductDataError(
       "Shopify returned an incomplete product response. Refresh the page to try again.",
     );
   return {
-    product: result.data.product ? summarizeProduct(result.data.product) : null,
+    product: result.data.product,
     cost: result.cost,
+  };
+}
+
+export async function getProductSpecs(admin: AdminApiContext, id: string) {
+  const result = await getProductSpecRecord(admin, id);
+  return {
+    ...result,
+    product: result.product ? summarizeProduct(result.product) : null,
   };
 }
 

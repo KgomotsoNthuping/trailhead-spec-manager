@@ -1,0 +1,26 @@
+{
+  "mode": "Local production build; made-up keys; curl with browser user agent; no cookies, session or authorization header; redirects not followed",
+  "path": "/app/products/7",
+  "results": [
+    {
+      "method": "GET",
+      "status": 200,
+      "bodyBytes": 6429,
+      "bodySha256": "4f95ddb0a60024e5ea0838f6a6e3419a9cd930a56c51cb0855bb4d277238fcf3",
+      "productDataAbsent": true,
+      "appBridgeBootstrap": true,
+      "editorRendered": false
+    },
+    {
+      "method": "POST",
+      "status": 200,
+      "bodyBytes": 6361,
+      "bodySha256": "34f81911a1a2407b37821f78d48a78cb54f27f9a44b55d061e692a6a5c95a2e8",
+      "productDataAbsent": true,
+      "appBridgeBootstrap": true,
+      "editorRendered": false
+    }
+  ],
+  "interpretation": "HTTP 200 is an App Bridge bootstrap document, not an authenticated editor or successful save. No script or redirect was followed. Earlier automated-user-agent requests received SDK bot-guard HTTP 410.",
+  "passed": true
+}

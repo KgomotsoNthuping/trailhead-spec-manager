@@ -1,0 +1,67 @@
+
+> test
+> node --experimental-strip-types --test tests/*.test.mjs
+
+✔ a populated product has readable specifications and is complete (16.674243ms)
+✔ empty and partial products use the same blank-field rules as the theme (0.426983ms)
+✔ legacy zero weight remains present while malformed or wrong types stay absent (0.355835ms)
+✔ materials discard blank rows and tolerate malformed legacy lists (1.88334ms)
+✔ pagination sends ten products with the correct direction (0.667346ms)
+✔ ambiguous, empty, repeated and oversized cursors are refused (0.457124ms)
+✔ navigation preserves the page and embedded context without copying authentication tokens (0.432986ms)
+✔ product identifiers stay precise and other resource types cannot become product links (0.453491ms)
+✔ picker cancellation and an empty selection produce no navigation target (0.478704ms)
+✔ a thirty-product fixture pages forward to three and backwards without gaps (2.828645ms)
+✔ empty catalogues and deleted products are normal data results (0.550435ms)
+✔ detail reads use a Product GID variable and preserve response cost metadata (1.110949ms)
+✔ GraphQL errors refuse partial data instead of showing an incomplete success (0.716307ms)
+✔ transport failures get a safe error while authentication responses pass through (1.631849ms)
+✔ incomplete and oversized API responses fail visibly (0.527879ms)
+✔ a valid save uses one variable-based set and confirms the saved product (18.431813ms)
+✔ cleared fields are deleted after a successful set instead of written as blanks (0.966414ms)
+✔ clearing every field skips set and already-empty products need no mutation (1.476994ms)
+✔ negative weight, invalid rating and forged fields never reach a mutation (1.292485ms)
+✔ the save action reads changed rating choices before each submission (0.842377ms)
+✔ a set refusal maps its submitted index to the correct field and skips deletion (0.882559ms)
+✔ a delete refusal reports a partial save and shows the current persisted values (0.850866ms)
+✔ lost mutation responses remain uncertain rather than claiming a successful save (0.982472ms)
+✔ readback failures and concurrent changes do not produce success results (0.964636ms)
+✔ missing definitions and unknown products stop before writes (2.921339ms)
+✔ definition transport errors preserve raw input without a write (0.401982ms)
+✔ a response for a different product is refused before any write (0.267626ms)
+✔ editor preparation only adds the test command and can be repeated (1.144135ms)
+✔ valid form text becomes typed values and clean materials (3.229253ms)
+✔ all four weight units and the inclusive minimum and maximum are accepted (0.622241ms)
+✔ refuses invalid weight -60 g (0.258707ms)
+✔ refuses invalid weight 0 g (0.163657ms)
+✔ refuses invalid weight -0 g (0.220132ms)
+✔ refuses invalid weight NaN g (0.274053ms)
+✔ refuses invalid weight Infinity g (0.157501ms)
+✔ refuses invalid weight 0x10 g (0.093061ms)
+✔ refuses invalid weight 1e3 g (0.110705ms)
+✔ refuses invalid weight 1,2 g (0.186746ms)
+✔ refuses invalid weight 0.5 g (0.164031ms)
+✔ refuses invalid weight 25001 g (0.097069ms)
+✔ an unknown unit is refused even for an empty weight (0.170458ms)
+✔ blank fields become deletion intentions (0.2004ms)
+✔ ratings follow the supplied live choices without a hardcoded rating list (0.511546ms)
+✔ material item limits, list limits and single-line constraints are enforced (0.482256ms)
+✔ unknown, duplicated, missing and non-text fields are refused (0.988516ms)
+✔ missing definition rules stop saving while preserving submitted text (0.238381ms)
+✔ definition parsing reads live choices, weight units and stricter material limits (0.36836ms)
+✔ missing, incompatible, unreadable and private definitions block the editor (0.622085ms)
+✔ initial editor values preserve unknown legacy text instead of silently clearing it (0.488398ms)
+✔ cleanup preserves registration, webhooks, unrelated tables and package metadata (8.926858ms)
+✔ cleanup is idempotent and supports Windows line endings (2.733233ms)
+✔ modified event subscriptions are refused before any files change (3.784595ms)
+✔ modified demo routes are preserved for manual review (1.727749ms)
+ℹ tests 53
+ℹ suites 0
+ℹ pass 53
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 363.729026
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm warn Unknown project config "shamefully-hoist". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
