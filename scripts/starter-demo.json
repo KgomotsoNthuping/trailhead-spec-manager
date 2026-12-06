@@ -1,0 +1,7 @@
+{
+  "events": "[events]\napi_version = \"2026-10\"\n\n  [[events.subscription]]\n  handle = \"product-price-change\"\n  topic = \"Product\"\n  actions = [\"update\"]\n  triggers = [\"product.variants.price\", \"product.variants.compareAtPrice\"]\n  uri = \"/webhooks/products/update\"\n  query = \"\"\"\n  query product_variant_price_change($productId: ID!, $variantsId: ID!) {\n    product(id: $productId) {\n      id\n      title\n      status\n    }\n    productVariant(id: $variantsId) {\n      id\n      title\n      price\n      compareAtPrice\n    }\n  }\n  \"\"\"\n  query_filter = \"product.status:'ACTIVE'\"\n",
+  "files": {
+    "app/routes/app.additional.tsx": "616a49c8b248d5969f610ed1e96f86ae3c92bda3beaaf8eb42f733cc1ba44158",
+    "app/routes/webhooks.products.update.tsx": "e2d032b14889a3dffe25e64ba029c4465e2e2d000a60bdfab9e2982af4b098eb"
+  }
+}
