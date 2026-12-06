@@ -234,6 +234,7 @@ export function SpecEditor({ initial, initialRules, issues }: Props) {
               ? issues.join(" ")
               : "Reload this page after the store's product specification settings are corrected."}
           </s-paragraph>
+          <s-link href="/app">Open Products to check setup</s-link>
         </s-banner>
       )}
       {errors.form && (

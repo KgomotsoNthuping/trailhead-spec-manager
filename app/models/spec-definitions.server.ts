@@ -33,10 +33,35 @@ function isDefinition(value: unknown): value is SpecDefinition {
   );
 }
 
+export function logDefinitionCost(operation: string, extensions: unknown) {
+  if (
+    !extensions ||
+    typeof extensions !== "object" ||
+    !("cost" in extensions) ||
+    !extensions.cost ||
+    typeof extensions.cost !== "object"
+  )
+    return;
+  const cost = extensions.cost as Record<string, unknown>;
+  const throttle =
+    cost.throttleStatus && typeof cost.throttleStatus === "object"
+      ? (cost.throttleStatus as Record<string, unknown>)
+      : {};
+  const numberOrNull = (value: unknown) =>
+    typeof value === "number" && Number.isFinite(value) ? value : null;
+  console.info(`${operation} cost:`, {
+    requested: numberOrNull(cost.requestedQueryCost),
+    actual: numberOrNull(cost.actualQueryCost),
+    available: numberOrNull(throttle.currentlyAvailable),
+    restoreRate: numberOrNull(throttle.restoreRate),
+  });
+}
+
 export async function readSpecDefinitions(admin: AdminApiContext) {
   let body: {
     data?: Record<keyof SpecDefinitions, { nodes: unknown[] }>;
     errors?: { message: string }[];
+    extensions?: unknown;
   };
   try {
     const response = await admin.graphql(SPEC_DEFINITIONS_QUERY);
@@ -60,6 +85,7 @@ export async function readSpecDefinitions(admin: AdminApiContext) {
       "Product specification settings are unavailable. Check the app's product permission.",
     );
   }
+  logDefinitionCost("Specification definition read", body.extensions);
   const definitions: SpecDefinitions = {
     weight: null,
     rating: null,

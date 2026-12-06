@@ -6,6 +6,7 @@ import {
   useLocation,
   useNavigate,
   useNavigation,
+  useRevalidator,
 } from "react-router";
 import { useAppBridge } from "@shopify/app-bridge-react";
 import { boundary } from "@shopify/shopify-app-react-router/server";
@@ -22,6 +23,7 @@ import {
 } from "../lib/product-navigation.ts";
 import { SpecificationStatus } from "../components/specification-status.tsx";
 import { ProductRouteError } from "../components/product-route-error.tsx";
+import { ensureSpecDefinitions } from "../models/setup-spec-definitions.server.ts";
 
 export const loader = async ({ request }: LoaderFunctionArgs) => {
   const { admin } = await authenticate.admin(request);
@@ -38,11 +40,13 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
       { status: 400 },
     );
   }
+  const setup = await ensureSpecDefinitions(admin);
   try {
     const result = await listProductSpecs(admin, pagination);
     const { pageInfo } = result;
     return {
       ...result,
+      setup,
       products: result.products.map((product) => ({
         ...product,
         href: productUrl(product.id, url.search),
@@ -64,17 +68,19 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
 };
 
 export default function Products() {
-  const { products, nextUrl, previousUrl } = useLoaderData<typeof loader>();
+  const { products, nextUrl, previousUrl, setup } =
+    useLoaderData<typeof loader>();
   const shopify = useAppBridge();
   const navigate = useNavigate();
   const navigation = useNavigation();
+  const revalidator = useRevalidator();
   const location = useLocation();
   const table = useRef<HTMLElementTagNameMap["s-table"]>(null);
   const pageLock = useRef(false);
   const pickerLock = useRef(false);
   const [picking, setPicking] = useState(false);
   const [pickerError, setPickerError] = useState<string | null>(null);
-  const busy = navigation.state !== "idle";
+  const busy = navigation.state !== "idle" || revalidator.state !== "idle";
 
   useEffect(() => {
     pageLock.current = false;
@@ -134,6 +140,27 @@ export default function Products() {
       >
         Edit a product
       </s-button>
+      {!setup.ready && (
+        <s-banner
+          heading="Product specification setup needs attention"
+          tone="critical"
+        >
+          <s-unordered-list>
+            {setup.issues.map((issue) => (
+              <s-list-item key={issue}>{issue}</s-list-item>
+            ))}
+          </s-unordered-list>
+          <s-button
+            onClick={() => {
+              void revalidator.revalidate();
+            }}
+            loading={revalidator.state !== "idle" || undefined}
+            disabled={busy || undefined}
+          >
+            Retry setup
+          </s-button>
+        </s-banner>
+      )}
       {pickerError && (
         <s-banner heading="Product picker unavailable" tone="critical">
           {pickerError}

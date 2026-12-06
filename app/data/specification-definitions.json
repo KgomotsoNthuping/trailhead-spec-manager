@@ -1,0 +1,52 @@
+[
+  {
+    "field": "weight",
+    "label": "Weight",
+    "definition": {
+      "name": "Weight",
+      "namespace": "custom",
+      "key": "weight",
+      "type": "weight",
+      "ownerType": "PRODUCT",
+      "validations": [
+        { "name": "min", "value": "{\"value\":1,\"unit\":\"g\"}" },
+        { "name": "max", "value": "{\"value\":25,\"unit\":\"kg\"}" }
+      ],
+      "access": { "storefront": "PUBLIC_READ" }
+    }
+  },
+  {
+    "field": "rating",
+    "label": "Waterproof rating",
+    "definition": {
+      "name": "Waterproof rating",
+      "namespace": "custom",
+      "key": "waterproof_rating",
+      "type": "single_line_text_field",
+      "ownerType": "PRODUCT",
+      "validations": [
+        {
+          "name": "choices",
+          "value": "[\"Not waterproof\",\"Water-resistant\",\"Waterproof 10 000 mm\",\"Waterproof 20 000 mm\"]"
+        }
+      ],
+      "access": { "storefront": "PUBLIC_READ" }
+    }
+  },
+  {
+    "field": "materials",
+    "label": "Materials",
+    "definition": {
+      "name": "Materials",
+      "namespace": "custom",
+      "key": "materials",
+      "type": "list.single_line_text_field",
+      "ownerType": "PRODUCT",
+      "validations": [
+        { "name": "list.min", "value": "1" },
+        { "name": "list.max", "value": "12" }
+      ],
+      "access": { "storefront": "PUBLIC_READ" }
+    }
+  }
+]
