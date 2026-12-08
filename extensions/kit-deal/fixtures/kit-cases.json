@@ -1,0 +1,2116 @@
+[
+  {
+    "name": "empty cart",
+    "input": {
+      "cart": {
+        "lines": []
+      },
+      "discount": {
+        "discountClasses": [
+          "PRODUCT",
+          "SHIPPING"
+        ],
+        "configuration": {
+          "jsonValue": {
+            "version": 1,
+            "mainGearTypes": [
+              "Jacket",
+              "Tent",
+              "Boots",
+              "Pack"
+            ],
+            "tiers": [
+              {
+                "minimumKinds": 2,
+                "percentage": 5
+              },
+              {
+                "minimumKinds": 3,
+                "percentage": 10
+              }
+            ],
+            "shipping": {
+              "minimumSubtotal": 2500,
+              "maximumWeightKg": 10,
+              "currencyCode": "ZAR"
+            }
+          }
+        }
+      }
+    },
+    "expected": {
+      "operations": []
+    }
+  },
+  {
+    "name": "one jacket",
+    "input": {
+      "cart": {
+        "lines": [
+          {
+            "id": "gid://shopify/CartLine/1",
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "product": {
+                "productType": "Jacket",
+                "isGiftCard": false
+              }
+            }
+          }
+        ]
+      },
+      "discount": {
+        "discountClasses": [
+          "PRODUCT",
+          "SHIPPING"
+        ],
+        "configuration": {
+          "jsonValue": {
+            "version": 1,
+            "mainGearTypes": [
+              "Jacket",
+              "Tent",
+              "Boots",
+              "Pack"
+            ],
+            "tiers": [
+              {
+                "minimumKinds": 2,
+                "percentage": 5
+              },
+              {
+                "minimumKinds": 3,
+                "percentage": 10
+              }
+            ],
+            "shipping": {
+              "minimumSubtotal": 2500,
+              "maximumWeightKg": 10,
+              "currencyCode": "ZAR"
+            }
+          }
+        }
+      }
+    },
+    "expected": {
+      "operations": []
+    }
+  },
+  {
+    "name": "three jacket lines remain one kind",
+    "input": {
+      "cart": {
+        "lines": [
+          {
+            "id": "gid://shopify/CartLine/1",
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "product": {
+                "productType": "Jacket",
+                "isGiftCard": false
+              }
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/2",
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "product": {
+                "productType": "Jacket",
+                "isGiftCard": false
+              }
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/3",
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "product": {
+                "productType": "Jacket",
+                "isGiftCard": false
+              }
+            }
+          }
+        ]
+      },
+      "discount": {
+        "discountClasses": [
+          "PRODUCT",
+          "SHIPPING"
+        ],
+        "configuration": {
+          "jsonValue": {
+            "version": 1,
+            "mainGearTypes": [
+              "Jacket",
+              "Tent",
+              "Boots",
+              "Pack"
+            ],
+            "tiers": [
+              {
+                "minimumKinds": 2,
+                "percentage": 5
+              },
+              {
+                "minimumKinds": 3,
+                "percentage": 10
+              }
+            ],
+            "shipping": {
+              "minimumSubtotal": 2500,
+              "maximumWeightKg": 10,
+              "currencyCode": "ZAR"
+            }
+          }
+        }
+      }
+    },
+    "expected": {
+      "operations": []
+    }
+  },
+  {
+    "name": "jacket and tent get the lower tier",
+    "input": {
+      "cart": {
+        "lines": [
+          {
+            "id": "gid://shopify/CartLine/1",
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "product": {
+                "productType": "Jacket",
+                "isGiftCard": false
+              }
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/2",
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "product": {
+                "productType": "Tent",
+                "isGiftCard": false
+              }
+            }
+          }
+        ]
+      },
+      "discount": {
+        "discountClasses": [
+          "PRODUCT",
+          "SHIPPING"
+        ],
+        "configuration": {
+          "jsonValue": {
+            "version": 1,
+            "mainGearTypes": [
+              "Jacket",
+              "Tent",
+              "Boots",
+              "Pack"
+            ],
+            "tiers": [
+              {
+                "minimumKinds": 2,
+                "percentage": 5
+              },
+              {
+                "minimumKinds": 3,
+                "percentage": 10
+              }
+            ],
+            "shipping": {
+              "minimumSubtotal": 2500,
+              "maximumWeightKg": 10,
+              "currencyCode": "ZAR"
+            }
+          }
+        }
+      }
+    },
+    "expected": {
+      "operations": [
+        {
+          "productDiscountsAdd": {
+            "candidates": [
+              {
+                "message": "Kit Deal: 5% off main gear (2+ kinds)",
+                "targets": [
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/1"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/2"
+                    }
+                  }
+                ],
+                "value": {
+                  "percentage": {
+                    "value": 5
+                  }
+                }
+              }
+            ],
+            "selectionStrategy": "FIRST"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "two kinds plus accessory leave the accessory full price",
+    "input": {
+      "cart": {
+        "lines": [
+          {
+            "id": "gid://shopify/CartLine/1",
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "product": {
+                "productType": "Jacket",
+                "isGiftCard": false
+              }
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/2",
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "product": {
+                "productType": "Tent",
+                "isGiftCard": false
+              }
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/3",
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "product": {
+                "productType": "Accessory",
+                "isGiftCard": false
+              }
+            }
+          }
+        ]
+      },
+      "discount": {
+        "discountClasses": [
+          "PRODUCT",
+          "SHIPPING"
+        ],
+        "configuration": {
+          "jsonValue": {
+            "version": 1,
+            "mainGearTypes": [
+              "Jacket",
+              "Tent",
+              "Boots",
+              "Pack"
+            ],
+            "tiers": [
+              {
+                "minimumKinds": 2,
+                "percentage": 5
+              },
+              {
+                "minimumKinds": 3,
+                "percentage": 10
+              }
+            ],
+            "shipping": {
+              "minimumSubtotal": 2500,
+              "maximumWeightKg": 10,
+              "currencyCode": "ZAR"
+            }
+          }
+        }
+      }
+    },
+    "expected": {
+      "operations": [
+        {
+          "productDiscountsAdd": {
+            "candidates": [
+              {
+                "message": "Kit Deal: 5% off main gear (2+ kinds)",
+                "targets": [
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/1"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/2"
+                    }
+                  }
+                ],
+                "value": {
+                  "percentage": {
+                    "value": 5
+                  }
+                }
+              }
+            ],
+            "selectionStrategy": "FIRST"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "three kinds plus accessory use one higher tier",
+    "input": {
+      "cart": {
+        "lines": [
+          {
+            "id": "gid://shopify/CartLine/1",
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "product": {
+                "productType": "Jacket",
+                "isGiftCard": false
+              }
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/2",
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "product": {
+                "productType": "Tent",
+                "isGiftCard": false
+              }
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/3",
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "product": {
+                "productType": "Boots",
+                "isGiftCard": false
+              }
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/4",
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "product": {
+                "productType": "Accessory",
+                "isGiftCard": false
+              }
+            }
+          }
+        ]
+      },
+      "discount": {
+        "discountClasses": [
+          "PRODUCT",
+          "SHIPPING"
+        ],
+        "configuration": {
+          "jsonValue": {
+            "version": 1,
+            "mainGearTypes": [
+              "Jacket",
+              "Tent",
+              "Boots",
+              "Pack"
+            ],
+            "tiers": [
+              {
+                "minimumKinds": 2,
+                "percentage": 5
+              },
+              {
+                "minimumKinds": 3,
+                "percentage": 10
+              }
+            ],
+            "shipping": {
+              "minimumSubtotal": 2500,
+              "maximumWeightKg": 10,
+              "currencyCode": "ZAR"
+            }
+          }
+        }
+      }
+    },
+    "expected": {
+      "operations": [
+        {
+          "productDiscountsAdd": {
+            "candidates": [
+              {
+                "message": "Kit Deal: 10% off main gear (3+ kinds)",
+                "targets": [
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/1"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/2"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/3"
+                    }
+                  }
+                ],
+                "value": {
+                  "percentage": {
+                    "value": 10
+                  }
+                }
+              }
+            ],
+            "selectionStrategy": "FIRST"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "all four main types use the higher tier",
+    "input": {
+      "cart": {
+        "lines": [
+          {
+            "id": "gid://shopify/CartLine/1",
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "product": {
+                "productType": "Jacket",
+                "isGiftCard": false
+              }
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/2",
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "product": {
+                "productType": "Tent",
+                "isGiftCard": false
+              }
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/3",
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "product": {
+                "productType": "Boots",
+                "isGiftCard": false
+              }
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/4",
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "product": {
+                "productType": "Pack",
+                "isGiftCard": false
+              }
+            }
+          }
+        ]
+      },
+      "discount": {
+        "discountClasses": [
+          "PRODUCT",
+          "SHIPPING"
+        ],
+        "configuration": {
+          "jsonValue": {
+            "version": 1,
+            "mainGearTypes": [
+              "Jacket",
+              "Tent",
+              "Boots",
+              "Pack"
+            ],
+            "tiers": [
+              {
+                "minimumKinds": 2,
+                "percentage": 5
+              },
+              {
+                "minimumKinds": 3,
+                "percentage": 10
+              }
+            ],
+            "shipping": {
+              "minimumSubtotal": 2500,
+              "maximumWeightKg": 10,
+              "currencyCode": "ZAR"
+            }
+          }
+        }
+      }
+    },
+    "expected": {
+      "operations": [
+        {
+          "productDiscountsAdd": {
+            "candidates": [
+              {
+                "message": "Kit Deal: 10% off main gear (3+ kinds)",
+                "targets": [
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/1"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/2"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/3"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/4"
+                    }
+                  }
+                ],
+                "value": {
+                  "percentage": {
+                    "value": 10
+                  }
+                }
+              }
+            ],
+            "selectionStrategy": "FIRST"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "repeated eligible lines are all targeted once",
+    "input": {
+      "cart": {
+        "lines": [
+          {
+            "id": "gid://shopify/CartLine/1",
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "product": {
+                "productType": "Jacket",
+                "isGiftCard": false
+              }
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/2",
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "product": {
+                "productType": "Jacket",
+                "isGiftCard": false
+              }
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/3",
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "product": {
+                "productType": "Tent",
+                "isGiftCard": false
+              }
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/4",
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "product": {
+                "productType": "Boots",
+                "isGiftCard": false
+              }
+            }
+          }
+        ]
+      },
+      "discount": {
+        "discountClasses": [
+          "PRODUCT",
+          "SHIPPING"
+        ],
+        "configuration": {
+          "jsonValue": {
+            "version": 1,
+            "mainGearTypes": [
+              "Jacket",
+              "Tent",
+              "Boots",
+              "Pack"
+            ],
+            "tiers": [
+              {
+                "minimumKinds": 2,
+                "percentage": 5
+              },
+              {
+                "minimumKinds": 3,
+                "percentage": 10
+              }
+            ],
+            "shipping": {
+              "minimumSubtotal": 2500,
+              "maximumWeightKg": 10,
+              "currencyCode": "ZAR"
+            }
+          }
+        }
+      }
+    },
+    "expected": {
+      "operations": [
+        {
+          "productDiscountsAdd": {
+            "candidates": [
+              {
+                "message": "Kit Deal: 10% off main gear (3+ kinds)",
+                "targets": [
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/1"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/2"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/3"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/4"
+                    }
+                  }
+                ],
+                "value": {
+                  "percentage": {
+                    "value": 10
+                  }
+                }
+              }
+            ],
+            "selectionStrategy": "FIRST"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "many jacket lines and one tent are only two kinds",
+    "input": {
+      "cart": {
+        "lines": [
+          {
+            "id": "gid://shopify/CartLine/1",
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "product": {
+                "productType": "Jacket",
+                "isGiftCard": false
+              }
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/2",
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "product": {
+                "productType": "Jacket",
+                "isGiftCard": false
+              }
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/3",
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "product": {
+                "productType": "Jacket",
+                "isGiftCard": false
+              }
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/4",
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "product": {
+                "productType": "Tent",
+                "isGiftCard": false
+              }
+            }
+          }
+        ]
+      },
+      "discount": {
+        "discountClasses": [
+          "PRODUCT",
+          "SHIPPING"
+        ],
+        "configuration": {
+          "jsonValue": {
+            "version": 1,
+            "mainGearTypes": [
+              "Jacket",
+              "Tent",
+              "Boots",
+              "Pack"
+            ],
+            "tiers": [
+              {
+                "minimumKinds": 2,
+                "percentage": 5
+              },
+              {
+                "minimumKinds": 3,
+                "percentage": 10
+              }
+            ],
+            "shipping": {
+              "minimumSubtotal": 2500,
+              "maximumWeightKg": 10,
+              "currencyCode": "ZAR"
+            }
+          }
+        }
+      }
+    },
+    "expected": {
+      "operations": [
+        {
+          "productDiscountsAdd": {
+            "candidates": [
+              {
+                "message": "Kit Deal: 5% off main gear (2+ kinds)",
+                "targets": [
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/1"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/2"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/3"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/4"
+                    }
+                  }
+                ],
+                "value": {
+                  "percentage": {
+                    "value": 5
+                  }
+                }
+              }
+            ],
+            "selectionStrategy": "FIRST"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "accessories only",
+    "input": {
+      "cart": {
+        "lines": [
+          {
+            "id": "gid://shopify/CartLine/1",
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "product": {
+                "productType": "Accessory",
+                "isGiftCard": false
+              }
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/2",
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "product": {
+                "productType": "Accessory",
+                "isGiftCard": false
+              }
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/3",
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "product": {
+                "productType": "Accessory",
+                "isGiftCard": false
+              }
+            }
+          }
+        ]
+      },
+      "discount": {
+        "discountClasses": [
+          "PRODUCT",
+          "SHIPPING"
+        ],
+        "configuration": {
+          "jsonValue": {
+            "version": 1,
+            "mainGearTypes": [
+              "Jacket",
+              "Tent",
+              "Boots",
+              "Pack"
+            ],
+            "tiers": [
+              {
+                "minimumKinds": 2,
+                "percentage": 5
+              },
+              {
+                "minimumKinds": 3,
+                "percentage": 10
+              }
+            ],
+            "shipping": {
+              "minimumSubtotal": 2500,
+              "maximumWeightKg": 10,
+              "currencyCode": "ZAR"
+            }
+          }
+        }
+      }
+    },
+    "expected": {
+      "operations": []
+    }
+  },
+  {
+    "name": "unknown product type does not add a kind",
+    "input": {
+      "cart": {
+        "lines": [
+          {
+            "id": "gid://shopify/CartLine/1",
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "product": {
+                "productType": "Jacket",
+                "isGiftCard": false
+              }
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/2",
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "product": {
+                "productType": "Food",
+                "isGiftCard": false
+              }
+            }
+          }
+        ]
+      },
+      "discount": {
+        "discountClasses": [
+          "PRODUCT",
+          "SHIPPING"
+        ],
+        "configuration": {
+          "jsonValue": {
+            "version": 1,
+            "mainGearTypes": [
+              "Jacket",
+              "Tent",
+              "Boots",
+              "Pack"
+            ],
+            "tiers": [
+              {
+                "minimumKinds": 2,
+                "percentage": 5
+              },
+              {
+                "minimumKinds": 3,
+                "percentage": 10
+              }
+            ],
+            "shipping": {
+              "minimumSubtotal": 2500,
+              "maximumWeightKg": 10,
+              "currencyCode": "ZAR"
+            }
+          }
+        }
+      }
+    },
+    "expected": {
+      "operations": []
+    }
+  },
+  {
+    "name": "unset product type does not add a kind",
+    "input": {
+      "cart": {
+        "lines": [
+          {
+            "id": "gid://shopify/CartLine/1",
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "product": {
+                "productType": "Jacket",
+                "isGiftCard": false
+              }
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/2",
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "product": {
+                "productType": "Tent",
+                "isGiftCard": false
+              }
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/3",
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "product": {
+                "productType": null,
+                "isGiftCard": false
+              }
+            }
+          }
+        ]
+      },
+      "discount": {
+        "discountClasses": [
+          "PRODUCT",
+          "SHIPPING"
+        ],
+        "configuration": {
+          "jsonValue": {
+            "version": 1,
+            "mainGearTypes": [
+              "Jacket",
+              "Tent",
+              "Boots",
+              "Pack"
+            ],
+            "tiers": [
+              {
+                "minimumKinds": 2,
+                "percentage": 5
+              },
+              {
+                "minimumKinds": 3,
+                "percentage": 10
+              }
+            ],
+            "shipping": {
+              "minimumSubtotal": 2500,
+              "maximumWeightKg": 10,
+              "currencyCode": "ZAR"
+            }
+          }
+        }
+      }
+    },
+    "expected": {
+      "operations": [
+        {
+          "productDiscountsAdd": {
+            "candidates": [
+              {
+                "message": "Kit Deal: 5% off main gear (2+ kinds)",
+                "targets": [
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/1"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/2"
+                    }
+                  }
+                ],
+                "value": {
+                  "percentage": {
+                    "value": 5
+                  }
+                }
+              }
+            ],
+            "selectionStrategy": "FIRST"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "nonvariant merchandise is ignored",
+    "input": {
+      "cart": {
+        "lines": [
+          {
+            "id": "gid://shopify/CartLine/1",
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "product": {
+                "productType": "Jacket",
+                "isGiftCard": false
+              }
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/2",
+            "merchandise": {
+              "__typename": "CustomProduct"
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/3",
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "product": {
+                "productType": "Tent",
+                "isGiftCard": false
+              }
+            }
+          }
+        ]
+      },
+      "discount": {
+        "discountClasses": [
+          "PRODUCT",
+          "SHIPPING"
+        ],
+        "configuration": {
+          "jsonValue": {
+            "version": 1,
+            "mainGearTypes": [
+              "Jacket",
+              "Tent",
+              "Boots",
+              "Pack"
+            ],
+            "tiers": [
+              {
+                "minimumKinds": 2,
+                "percentage": 5
+              },
+              {
+                "minimumKinds": 3,
+                "percentage": 10
+              }
+            ],
+            "shipping": {
+              "minimumSubtotal": 2500,
+              "maximumWeightKg": 10,
+              "currencyCode": "ZAR"
+            }
+          }
+        }
+      }
+    },
+    "expected": {
+      "operations": [
+        {
+          "productDiscountsAdd": {
+            "candidates": [
+              {
+                "message": "Kit Deal: 5% off main gear (2+ kinds)",
+                "targets": [
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/1"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/3"
+                    }
+                  }
+                ],
+                "value": {
+                  "percentage": {
+                    "value": 5
+                  }
+                }
+              }
+            ],
+            "selectionStrategy": "FIRST"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "mislabelled gift card does not count",
+    "input": {
+      "cart": {
+        "lines": [
+          {
+            "id": "gid://shopify/CartLine/1",
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "product": {
+                "productType": "Jacket",
+                "isGiftCard": true
+              }
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/2",
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "product": {
+                "productType": "Tent",
+                "isGiftCard": false
+              }
+            }
+          }
+        ]
+      },
+      "discount": {
+        "discountClasses": [
+          "PRODUCT",
+          "SHIPPING"
+        ],
+        "configuration": {
+          "jsonValue": {
+            "version": 1,
+            "mainGearTypes": [
+              "Jacket",
+              "Tent",
+              "Boots",
+              "Pack"
+            ],
+            "tiers": [
+              {
+                "minimumKinds": 2,
+                "percentage": 5
+              },
+              {
+                "minimumKinds": 3,
+                "percentage": 10
+              }
+            ],
+            "shipping": {
+              "minimumSubtotal": 2500,
+              "maximumWeightKg": 10,
+              "currencyCode": "ZAR"
+            }
+          }
+        }
+      }
+    },
+    "expected": {
+      "operations": []
+    }
+  },
+  {
+    "name": "mislabelled gift card is not discounted with a valid kit",
+    "input": {
+      "cart": {
+        "lines": [
+          {
+            "id": "gid://shopify/CartLine/1",
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "product": {
+                "productType": "Jacket",
+                "isGiftCard": true
+              }
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/2",
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "product": {
+                "productType": "Jacket",
+                "isGiftCard": false
+              }
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/3",
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "product": {
+                "productType": "Tent",
+                "isGiftCard": false
+              }
+            }
+          }
+        ]
+      },
+      "discount": {
+        "discountClasses": [
+          "PRODUCT",
+          "SHIPPING"
+        ],
+        "configuration": {
+          "jsonValue": {
+            "version": 1,
+            "mainGearTypes": [
+              "Jacket",
+              "Tent",
+              "Boots",
+              "Pack"
+            ],
+            "tiers": [
+              {
+                "minimumKinds": 2,
+                "percentage": 5
+              },
+              {
+                "minimumKinds": 3,
+                "percentage": 10
+              }
+            ],
+            "shipping": {
+              "minimumSubtotal": 2500,
+              "maximumWeightKg": 10,
+              "currencyCode": "ZAR"
+            }
+          }
+        }
+      }
+    },
+    "expected": {
+      "operations": [
+        {
+          "productDiscountsAdd": {
+            "candidates": [
+              {
+                "message": "Kit Deal: 5% off main gear (2+ kinds)",
+                "targets": [
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/2"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/3"
+                    }
+                  }
+                ],
+                "value": {
+                  "percentage": {
+                    "value": 5
+                  }
+                }
+              }
+            ],
+            "selectionStrategy": "FIRST"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "product class absent",
+    "input": {
+      "cart": {
+        "lines": [
+          {
+            "id": "gid://shopify/CartLine/1",
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "product": {
+                "productType": "Jacket",
+                "isGiftCard": false
+              }
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/2",
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "product": {
+                "productType": "Tent",
+                "isGiftCard": false
+              }
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/3",
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "product": {
+                "productType": "Boots",
+                "isGiftCard": false
+              }
+            }
+          }
+        ]
+      },
+      "discount": {
+        "discountClasses": [
+          "SHIPPING"
+        ],
+        "configuration": {
+          "jsonValue": {
+            "version": 1,
+            "mainGearTypes": [
+              "Jacket",
+              "Tent",
+              "Boots",
+              "Pack"
+            ],
+            "tiers": [
+              {
+                "minimumKinds": 2,
+                "percentage": 5
+              },
+              {
+                "minimumKinds": 3,
+                "percentage": 10
+              }
+            ],
+            "shipping": {
+              "minimumSubtotal": 2500,
+              "maximumWeightKg": 10,
+              "currencyCode": "ZAR"
+            }
+          }
+        }
+      }
+    },
+    "expected": {
+      "operations": []
+    }
+  },
+  {
+    "name": "invalid percentage disables the kit",
+    "input": {
+      "cart": {
+        "lines": [
+          {
+            "id": "gid://shopify/CartLine/1",
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "product": {
+                "productType": "Jacket",
+                "isGiftCard": false
+              }
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/2",
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "product": {
+                "productType": "Tent",
+                "isGiftCard": false
+              }
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/3",
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "product": {
+                "productType": "Boots",
+                "isGiftCard": false
+              }
+            }
+          }
+        ]
+      },
+      "discount": {
+        "discountClasses": [
+          "PRODUCT",
+          "SHIPPING"
+        ],
+        "configuration": {
+          "jsonValue": {
+            "version": 1,
+            "mainGearTypes": [
+              "Jacket",
+              "Tent",
+              "Boots",
+              "Pack"
+            ],
+            "tiers": [
+              {
+                "minimumKinds": 2,
+                "percentage": 5
+              },
+              {
+                "minimumKinds": 3,
+                "percentage": 150
+              }
+            ],
+            "shipping": {
+              "minimumSubtotal": 2500,
+              "maximumWeightKg": 10,
+              "currencyCode": "ZAR"
+            }
+          }
+        }
+      }
+    },
+    "expected": {
+      "operations": []
+    }
+  },
+  {
+    "name": "missing configuration disables the kit",
+    "input": {
+      "cart": {
+        "lines": [
+          {
+            "id": "gid://shopify/CartLine/1",
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "product": {
+                "productType": "Jacket",
+                "isGiftCard": false
+              }
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/2",
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "product": {
+                "productType": "Tent",
+                "isGiftCard": false
+              }
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/3",
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "product": {
+                "productType": "Boots",
+                "isGiftCard": false
+              }
+            }
+          }
+        ]
+      },
+      "discount": {
+        "discountClasses": [
+          "PRODUCT",
+          "SHIPPING"
+        ],
+        "configuration": null
+      }
+    },
+    "expected": {
+      "operations": []
+    }
+  },
+  {
+    "name": "merchant raises the higher tier to fifteen",
+    "input": {
+      "cart": {
+        "lines": [
+          {
+            "id": "gid://shopify/CartLine/1",
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "product": {
+                "productType": "Jacket",
+                "isGiftCard": false
+              }
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/2",
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "product": {
+                "productType": "Tent",
+                "isGiftCard": false
+              }
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/3",
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "product": {
+                "productType": "Boots",
+                "isGiftCard": false
+              }
+            }
+          }
+        ]
+      },
+      "discount": {
+        "discountClasses": [
+          "PRODUCT",
+          "SHIPPING"
+        ],
+        "configuration": {
+          "jsonValue": {
+            "version": 1,
+            "mainGearTypes": [
+              "Jacket",
+              "Tent",
+              "Boots",
+              "Pack"
+            ],
+            "tiers": [
+              {
+                "minimumKinds": 2,
+                "percentage": 5
+              },
+              {
+                "minimumKinds": 3,
+                "percentage": 15
+              }
+            ],
+            "shipping": {
+              "minimumSubtotal": 2500,
+              "maximumWeightKg": 10,
+              "currencyCode": "ZAR"
+            }
+          }
+        }
+      }
+    },
+    "expected": {
+      "operations": [
+        {
+          "productDiscountsAdd": {
+            "candidates": [
+              {
+                "message": "Kit Deal: 15% off main gear (3+ kinds)",
+                "targets": [
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/1"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/2"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/3"
+                    }
+                  }
+                ],
+                "value": {
+                  "percentage": {
+                    "value": 15
+                  }
+                }
+              }
+            ],
+            "selectionStrategy": "FIRST"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "merchant types are read from configuration",
+    "input": {
+      "cart": {
+        "lines": [
+          {
+            "id": "gid://shopify/CartLine/1",
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "product": {
+                "productType": "Rain Shell",
+                "isGiftCard": false
+              }
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/2",
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "product": {
+                "productType": "Tent",
+                "isGiftCard": false
+              }
+            }
+          }
+        ]
+      },
+      "discount": {
+        "discountClasses": [
+          "PRODUCT",
+          "SHIPPING"
+        ],
+        "configuration": {
+          "jsonValue": {
+            "version": 1,
+            "mainGearTypes": [
+              "Rain Shell",
+              "Tent",
+              "Boots",
+              "Pack"
+            ],
+            "tiers": [
+              {
+                "minimumKinds": 2,
+                "percentage": 5
+              },
+              {
+                "minimumKinds": 3,
+                "percentage": 10
+              }
+            ],
+            "shipping": {
+              "minimumSubtotal": 2500,
+              "maximumWeightKg": 10,
+              "currencyCode": "ZAR"
+            }
+          }
+        }
+      }
+    },
+    "expected": {
+      "operations": [
+        {
+          "productDiscountsAdd": {
+            "candidates": [
+              {
+                "message": "Kit Deal: 5% off main gear (2+ kinds)",
+                "targets": [
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/1"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/2"
+                    }
+                  }
+                ],
+                "value": {
+                  "percentage": {
+                    "value": 5
+                  }
+                }
+              }
+            ],
+            "selectionStrategy": "FIRST"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "changed kind threshold refuses the old two-kind qualification",
+    "input": {
+      "cart": {
+        "lines": [
+          {
+            "id": "gid://shopify/CartLine/1",
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "product": {
+                "productType": "Jacket",
+                "isGiftCard": false
+              }
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/2",
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "product": {
+                "productType": "Tent",
+                "isGiftCard": false
+              }
+            }
+          }
+        ]
+      },
+      "discount": {
+        "discountClasses": [
+          "PRODUCT",
+          "SHIPPING"
+        ],
+        "configuration": {
+          "jsonValue": {
+            "version": 1,
+            "mainGearTypes": [
+              "Jacket",
+              "Tent",
+              "Boots",
+              "Pack"
+            ],
+            "tiers": [
+              {
+                "minimumKinds": 3,
+                "percentage": 5
+              },
+              {
+                "minimumKinds": 4,
+                "percentage": 10
+              }
+            ],
+            "shipping": {
+              "minimumSubtotal": 2500,
+              "maximumWeightKg": 10,
+              "currencyCode": "ZAR"
+            }
+          }
+        }
+      }
+    },
+    "expected": {
+      "operations": []
+    }
+  },
+  {
+    "name": "changed kind threshold applies the configured lower tier",
+    "input": {
+      "cart": {
+        "lines": [
+          {
+            "id": "gid://shopify/CartLine/1",
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "product": {
+                "productType": "Jacket",
+                "isGiftCard": false
+              }
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/2",
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "product": {
+                "productType": "Tent",
+                "isGiftCard": false
+              }
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/3",
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "product": {
+                "productType": "Boots",
+                "isGiftCard": false
+              }
+            }
+          }
+        ]
+      },
+      "discount": {
+        "discountClasses": [
+          "PRODUCT",
+          "SHIPPING"
+        ],
+        "configuration": {
+          "jsonValue": {
+            "version": 1,
+            "mainGearTypes": [
+              "Jacket",
+              "Tent",
+              "Boots",
+              "Pack"
+            ],
+            "tiers": [
+              {
+                "minimumKinds": 3,
+                "percentage": 5
+              },
+              {
+                "minimumKinds": 4,
+                "percentage": 10
+              }
+            ],
+            "shipping": {
+              "minimumSubtotal": 2500,
+              "maximumWeightKg": 10,
+              "currencyCode": "ZAR"
+            }
+          }
+        }
+      }
+    },
+    "expected": {
+      "operations": [
+        {
+          "productDiscountsAdd": {
+            "candidates": [
+              {
+                "message": "Kit Deal: 5% off main gear (3+ kinds)",
+                "targets": [
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/1"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/2"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/3"
+                    }
+                  }
+                ],
+                "value": {
+                  "percentage": {
+                    "value": 5
+                  }
+                }
+              }
+            ],
+            "selectionStrategy": "FIRST"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "changed kind threshold applies the configured higher tier",
+    "input": {
+      "cart": {
+        "lines": [
+          {
+            "id": "gid://shopify/CartLine/1",
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "product": {
+                "productType": "Jacket",
+                "isGiftCard": false
+              }
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/2",
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "product": {
+                "productType": "Tent",
+                "isGiftCard": false
+              }
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/3",
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "product": {
+                "productType": "Boots",
+                "isGiftCard": false
+              }
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/4",
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "product": {
+                "productType": "Pack",
+                "isGiftCard": false
+              }
+            }
+          }
+        ]
+      },
+      "discount": {
+        "discountClasses": [
+          "PRODUCT",
+          "SHIPPING"
+        ],
+        "configuration": {
+          "jsonValue": {
+            "version": 1,
+            "mainGearTypes": [
+              "Jacket",
+              "Tent",
+              "Boots",
+              "Pack"
+            ],
+            "tiers": [
+              {
+                "minimumKinds": 3,
+                "percentage": 5
+              },
+              {
+                "minimumKinds": 4,
+                "percentage": 10
+              }
+            ],
+            "shipping": {
+              "minimumSubtotal": 2500,
+              "maximumWeightKg": 10,
+              "currencyCode": "ZAR"
+            }
+          }
+        }
+      }
+    },
+    "expected": {
+      "operations": [
+        {
+          "productDiscountsAdd": {
+            "candidates": [
+              {
+                "message": "Kit Deal: 10% off main gear (4+ kinds)",
+                "targets": [
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/1"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/2"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/3"
+                    }
+                  },
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/4"
+                    }
+                  }
+                ],
+                "value": {
+                  "percentage": {
+                    "value": 10
+                  }
+                }
+              }
+            ],
+            "selectionStrategy": "FIRST"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "zero percentages produce no zero-value candidate",
+    "input": {
+      "cart": {
+        "lines": [
+          {
+            "id": "gid://shopify/CartLine/1",
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "product": {
+                "productType": "Jacket",
+                "isGiftCard": false
+              }
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/2",
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "product": {
+                "productType": "Tent",
+                "isGiftCard": false
+              }
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/3",
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "product": {
+                "productType": "Boots",
+                "isGiftCard": false
+              }
+            }
+          }
+        ]
+      },
+      "discount": {
+        "discountClasses": [
+          "PRODUCT",
+          "SHIPPING"
+        ],
+        "configuration": {
+          "jsonValue": {
+            "version": 1,
+            "mainGearTypes": [
+              "Jacket",
+              "Tent",
+              "Boots",
+              "Pack"
+            ],
+            "tiers": [
+              {
+                "minimumKinds": 2,
+                "percentage": 0
+              },
+              {
+                "minimumKinds": 3,
+                "percentage": 0
+              }
+            ],
+            "shipping": {
+              "minimumSubtotal": 2500,
+              "maximumWeightKg": 10,
+              "currencyCode": "ZAR"
+            }
+          }
+        }
+      }
+    },
+    "expected": {
+      "operations": []
+    }
+  }
+]

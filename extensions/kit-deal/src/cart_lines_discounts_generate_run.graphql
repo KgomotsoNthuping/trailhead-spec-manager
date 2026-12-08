@@ -1,4 +1,18 @@
 query CartLinesDiscountsGenerateRunInput {
+  cart {
+    lines {
+      id
+      merchandise {
+        __typename
+        ... on ProductVariant {
+          product {
+            productType
+            isGiftCard
+          }
+        }
+      }
+    }
+  }
   discount {
     discountClasses
     configuration: metafield(namespace: "$app", key: "kit_deal_configuration") {

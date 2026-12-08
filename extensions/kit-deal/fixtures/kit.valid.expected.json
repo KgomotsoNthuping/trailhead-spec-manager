@@ -1,0 +1,36 @@
+{
+  "operations": [
+    {
+      "productDiscountsAdd": {
+        "candidates": [
+          {
+            "message": "Kit Deal: 10% off main gear (3+ kinds)",
+            "targets": [
+              {
+                "cartLine": {
+                  "id": "gid://shopify/CartLine/1"
+                }
+              },
+              {
+                "cartLine": {
+                  "id": "gid://shopify/CartLine/2"
+                }
+              },
+              {
+                "cartLine": {
+                  "id": "gid://shopify/CartLine/3"
+                }
+              }
+            ],
+            "value": {
+              "percentage": {
+                "value": 10
+              }
+            }
+          }
+        ],
+        "selectionStrategy": "FIRST"
+      }
+    }
+  ]
+}

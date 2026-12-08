@@ -22,7 +22,7 @@ for (const [label, run, requiredClass] of [
   ["product target", cartLinesDiscountsGenerateRun, "PRODUCT"],
   ["shipping target", cartDeliveryOptionsDiscountsGenerateRun, "SHIPPING"],
 ]) {
-  test(`${label} reads valid settings and emits no promotion at this checkpoint`, () => {
+  test(`${label} reads valid settings safely when cart data is absent`, () => {
     const logs = [];
     const original = console.error;
     console.error = (message) => logs.push(message);
