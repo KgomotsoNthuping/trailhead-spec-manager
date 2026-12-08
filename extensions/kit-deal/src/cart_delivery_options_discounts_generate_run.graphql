@@ -1,4 +1,29 @@
 query CartDeliveryOptionsDiscountsGenerateRunInput {
+  cart {
+    cost {
+      subtotalAmount {
+        amount
+        currencyCode
+      }
+    }
+    lines {
+      quantity
+      merchandise {
+        __typename
+        ... on ProductVariant {
+          requiresShipping
+          weight
+          weightUnit
+        }
+      }
+    }
+    deliveryGroups {
+      deliveryOptions {
+        handle
+        deliveryMethodType
+      }
+    }
+  }
   discount {
     discountClasses
     configuration: metafield(namespace: "$app", key: "kit_deal_configuration") {

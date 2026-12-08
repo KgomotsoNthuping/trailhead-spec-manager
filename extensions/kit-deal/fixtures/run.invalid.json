@@ -1,18 +1,10 @@
 {
   "discount": {
-    "discountClasses": [
-      "PRODUCT",
-      "SHIPPING"
-    ],
+    "discountClasses": ["PRODUCT", "SHIPPING"],
     "configuration": {
       "jsonValue": {
         "version": 1,
-        "mainGearTypes": [
-          "Jacket",
-          "Tent",
-          "Boots",
-          "Pack"
-        ],
+        "mainGearTypes": ["Jacket", "Tent", "Boots", "Pack"],
         "tiers": [
           {
             "minimumKinds": 2,
@@ -30,5 +22,15 @@
         }
       }
     }
+  },
+  "cart": {
+    "cost": {
+      "subtotalAmount": {
+        "amount": "0.00",
+        "currencyCode": "ZAR"
+      }
+    },
+    "lines": [],
+    "deliveryGroups": []
   }
 }

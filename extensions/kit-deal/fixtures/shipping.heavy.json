@@ -1,0 +1,64 @@
+{
+  "cart": {
+    "cost": {
+      "subtotalAmount": {
+        "amount": "999999.99",
+        "currencyCode": "ZAR"
+      }
+    },
+    "lines": [
+      {
+        "quantity": 1,
+        "merchandise": {
+          "__typename": "ProductVariant",
+          "requiresShipping": true,
+          "weight": 9500,
+          "weightUnit": "GRAMS"
+        }
+      },
+      {
+        "quantity": 1,
+        "merchandise": {
+          "__typename": "ProductVariant",
+          "requiresShipping": true,
+          "weight": 1000,
+          "weightUnit": "GRAMS"
+        }
+      }
+    ],
+    "deliveryGroups": [
+      {
+        "deliveryOptions": [
+          {
+            "handle": "standard",
+            "deliveryMethodType": "SHIPPING"
+          }
+        ]
+      }
+    ]
+  },
+  "discount": {
+    "discountClasses": ["PRODUCT", "SHIPPING"],
+    "configuration": {
+      "jsonValue": {
+        "version": 1,
+        "mainGearTypes": ["Jacket", "Tent", "Boots", "Pack"],
+        "tiers": [
+          {
+            "minimumKinds": 2,
+            "percentage": 5
+          },
+          {
+            "minimumKinds": 3,
+            "percentage": 10
+          }
+        ],
+        "shipping": {
+          "minimumSubtotal": 2500,
+          "maximumWeightKg": 10,
+          "currencyCode": "ZAR"
+        }
+      }
+    }
+  }
+}
