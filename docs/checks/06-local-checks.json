@@ -1,36 +1,15 @@
 {
-  "checkedAt": "2026-12-06T17:22:08.779Z",
-  "node": "v24.22.3",
+  "checkedAt": "2026-12-08T19:54:43.286Z",
+  "node": "v24.19.0",
   "checks": [
     {
       "command": "npm run typecheck",
-      "exitCode": 0,
+      "exitCode": 4294963238,
       "signal": null,
-      "seconds": 4.23,
-      "passed": true
-    },
-    {
-      "command": "npm run lint",
-      "exitCode": 0,
-      "signal": null,
-      "seconds": 4.46,
-      "passed": true
-    },
-    {
-      "command": "npm run test",
-      "exitCode": 0,
-      "signal": null,
-      "seconds": 0.54,
-      "passed": true
-    },
-    {
-      "command": "npm run build",
-      "exitCode": 0,
-      "signal": null,
-      "seconds": 3.08,
-      "passed": true
+      "seconds": 1.33,
+      "passed": false
     }
   ],
-  "passed": true,
+  "passed": false,
   "shopifyReview": "Pending; local checks do not establish embedded app behaviour."
 }
