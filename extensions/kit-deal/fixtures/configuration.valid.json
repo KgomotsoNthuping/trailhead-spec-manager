@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "mainGearTypes": ["Jacket", "Tent", "Boots", "Pack"],
+  "tiers": [
+    { "minimumKinds": 2, "percentage": 5 },
+    { "minimumKinds": 3, "percentage": 10 }
+  ],
+  "shipping": {
+    "minimumSubtotal": 2500,
+    "maximumWeightKg": 10,
+    "currencyCode": "ZAR"
+  }
+}

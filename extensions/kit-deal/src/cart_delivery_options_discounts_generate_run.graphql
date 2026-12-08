@@ -1,0 +1,8 @@
+query CartDeliveryOptionsDiscountsGenerateRunInput {
+  discount {
+    discountClasses
+    configuration: metafield(namespace: "$app", key: "kit_deal_configuration") {
+      jsonValue
+    }
+  }
+}
